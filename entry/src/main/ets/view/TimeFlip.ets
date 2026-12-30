@@ -1,13 +1,12 @@
 
 import { WindowViewSetting } from '../model/WindowViewSetting';
-import { TimeUtil } from '../utils/TimeUtil';
 import { TimeCard } from '../view/TimeCard'
 
 @Component
 export struct TimeFlip {
 
   @Prop windowViewSetting:WindowViewSetting;
-  @State timeArray:number[] = []
+  @Prop timeArray:number[];
   @Prop horizontalFlag:boolean = true
   @Prop fontSize:number;
   @Prop fontColor:string;
@@ -16,21 +15,6 @@ export struct TimeFlip {
   @Prop viewHeight:number;
   @Prop viewWidth:number;
   @Prop showSecond:boolean;
-
-  aboutToAppear() {
-    this.updateTime()
-    this.setupTimer()
-  }
-  updateTime = () => {
-    this.timeArray = TimeUtil.getTimeArray(new Date())
-  }
-  // 每1000毫秒执行一次
-  setupTimer = () => {
-    setInterval(() => {
-      this.updateTime()
-    }, 1000);
-
-  }
 
   build() {
     Row(){
