@@ -18,6 +18,8 @@ struct Index {
 
 
   @State timeAndWeek :TimeAndWeek  = TimeUtil.getTimeAndWeek(new Date());
+  @State timeArray: number[] = TimeUtil.getTimeArray(new Date());
+  private timerId: number = -1;
 
   @StorageLink('winWidth') winWidth: number = 1260;
   @StorageLink('winHeight') winHeight: number = 2224;
@@ -71,7 +73,29 @@ struct Index {
     console.log("width ",properties.windowRect.width,properties.windowRect.height);
 
   }
+  onPageShow(): void {
+    if (this.timerId !== -1) {
+      return;
+    }
+    this.timeArray = TimeUtil.getTimeArray(new Date());
+    this.timerId = setInterval(() => {
+      this.timeArray = TimeUtil.getTimeArray(new Date());
+    }, 1000);
+  }
+
+  onPageHide(): void {
+    this.stopClock();
+  }
+
+  private stopClock(): void {
+    if (this.timerId !== -1) {
+      clearInterval(this.timerId);
+      this.timerId = -1;
+    }
+  }
+
   aboutToDisappear() {
+    this.stopClock();
     // 解绑listener中注册的回调函数
     this.listener.off('change');
   }
@@ -198,6 +222,7 @@ insertDate(){
           GridCol({ span: { sm: 12 } }) {
             Row() {
               TimeFlip({horizontalFlag:this.horizontalFlag,
+                timeArray:this.timeArray,
                 windowViewSetting:this.windowViewSetting,
                 fontSize:this.fontSize,
                 fontColor:this.fontColor,
